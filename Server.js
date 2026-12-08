@@ -14,9 +14,13 @@ app.use("/user",router);
 app.use("/blog",BlogRouter)
 
 
-mongoose.connect("mongodb://localhost:27017/blog-app").then(()=>{
-    console.log("connected to blog-app");
+mongoose.connect("mongodb+srv://vaibhhavv_20:vaibhavsingh2005@cluster0.mongodb.net/blog-app")
+.then(() => {
+    console.log("MongoDB Atlas connected");
 })
+.catch((err) => {
+    console.log(err);
+});
 
 
 

@@ -1,3 +1,4 @@
+require("dotenv").config();
 const express=require("express");
 const app=express();
 const mongoose=require("mongoose");
@@ -17,12 +18,9 @@ app.use(express.json())
 app.use("/user",router);
 app.use("/blog",BlogRouter)
 
-mongoose.connect(process.env.MONGO_URI).then(()=>{
-    console.log("Database is connected");
-}).catch((err)=>{
-    console.log(err);
-})  
-
+mongoose.connect(process.env.MONGO_URI)
+.then(() => console.log("MongoDB Connected"))
+.catch((err) => console.log(err));
 
 
 app.listen(3000,()=>{

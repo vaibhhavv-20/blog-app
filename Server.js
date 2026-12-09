@@ -17,14 +17,11 @@ app.use(express.json())
 app.use("/user",router);
 app.use("/blog",BlogRouter)
 
-
-mongoose.connect("mongodb+srv://harshitchouhanbwr_db_user:QR2L6hE1dWZVCkYZ@cluster0.pjyfsmr.mongodb.net/blog-app")
-.then(() => {
-    console.log("MongoDB Atlas connected");
-})
-.catch((err) => {
+mongoose.connect(process.env.MONGO_URI).then(()=>{
+    console.log("Database is connected");
+}).catch((err)=>{
     console.log(err);
-});
+})  
 
 
 

@@ -18,7 +18,7 @@ app.use("/user",router);
 app.use("/blog",BlogRouter)
 
 
-mongoose.connect("mongodb+srv://vaibhhavv_20:vaibhavsingh2005@cluster0.mongodb.net/blog-app")
+mongoose.connect("mongodb+srv://vaibhhavv_20:vaibhavsingh2005@cluster0.pjyfsmr.mongodb.net/blog-app")
 .then(() => {
     console.log("MongoDB Atlas connected");
 })

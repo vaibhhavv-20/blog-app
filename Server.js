@@ -6,8 +6,12 @@ const router=require("./Routers/UserRouter")
 const BlogRouter=require("./Routers/BlogRouter")
 
 
-app.use(cors());
+app.use(cors({
+    origin: "https://blog-app-frontend-beta-neon.vercel.app"
+}));
 app.use(express.json())
+
+
 
 
 app.use("/user",router);
